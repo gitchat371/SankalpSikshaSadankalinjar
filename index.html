@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Sankalp Shiksha Sadan
+  </title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.1);
+    }
+
+    .login-box h1 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .login-box p {
+      text-align: center;
+      color: #666;
+    }
+
+    .form-group {
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .form-group span {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    button {
+      border: 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-size: 14px;
+      margin: 3px;
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    button.secondary {
+      background: #777;
+    }
+
+    .app-header {
+      background: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-header h2 {
+      margin: 0;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 70px);
+    }
+
+    #nav {
+      width: 230px;
+      background: #172033;
+      padding: 15px;
+      flex-shrink: 0;
+    }
+
+    #nav button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      margin: 3px 0;
+      padding: 12px;
+    }
+
+    #nav button:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    #content {
+      flex: 1;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .grid .card {
+      text-align: center;
+    }
+
+    .grid b {
+      font-size: 28px;
+    }
+
+    .form-actions {
+      margin-top: 15px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .toolbar input {
+      max-width: 300px;
+    }
+
+    .tablewrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f3f5;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 25px 0;
+    }
+
+    #loginMsg,
+    #teacherMsg,
+    #saveMsg,
+    #attendanceMsg {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    small {
+      color: #666;
+    }
+
+    @media (max-width: 800px) {
+
+      .layout {
+        display: block;
+      }
+
+      #nav {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+      }
+
+      #nav button {
+        min-width: 150px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .app-header {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+    }
+
+    @media (max-width: 500px) {
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      #content {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .toolbar {
+        display: block;
+      }
+
+      .toolbar input {
+        max-width: none;
+        margin-bottom: 5px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<div id="loginView">
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h1>
+        🏫 Sankalp Shiksha Sadan
+      </h1>
+
+      <p>
+        School Management System
+      </p>
+
+
+      <form
+        id="loginForm"
+        onsubmit="event.preventDefault(); login();"
+      >
+
+        <label class="form-group">
+
+          <span>
+            Email
+          </span>
+
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+
+        </label>
+
+
+        <label class="form-group">
+
+          <span>
+            Password
+          </span>
+
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+        </label>
+
+
+        <button
+          type="submit"
+          style="width:100%;"
+        >
+          🔐 Login
+        </button>
+
+
+        <p id="loginMsg"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     APPLICATION
+===================================================== -->
+
+<div
+  id="appView"
+  class="hidden"
+>
+
+
+  <header class="app-header">
+
+    <div>
+
+      <h2>
+        🏫 Sankalp Shiksha Sadan
+      </h2>
+
+      <small>
+        School Management System
+      </small>
+
+    </div>
+
+
+    <div class="user-info">
+
+      <b id="userRole">
+        User
+      </b>
+
+      <button
+        onclick="logout()"
+      >
+        🚪 Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+
+  <div class="layout">
+
+
+    <!-- NAVIGATION -->
+
+    <nav id="nav"></nav>
+
+
+    <!-- CONTENT -->
+
+    <main id="content">
+
+      Loading...
+
+    </main>
+
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     SUPABASE CONFIG
+===================================================== -->
+
+<script src="config.js"></script>
+
+
+<!-- =====================================================
+     SUPABASE LIBRARY
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<script src="app.js"></script>
+
+
+</body>
+</html>
